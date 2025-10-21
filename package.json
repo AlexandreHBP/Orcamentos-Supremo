@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "workspaces": [
+    "api",
+    "frontend"
+  ],
+  "name": "monorepo",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:*",
+    "dev:api": "npm run start:dev --workspace=api",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm-run-all build:*",
+    "build:api": "npm run build --workspace=api",
+    "build:frontend": "npm run build --workspace=frontend"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}

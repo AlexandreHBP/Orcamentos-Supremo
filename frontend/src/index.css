@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Customização global com a paleta de cores */
+@layer base {
+  body {
+    @apply bg-gray-50 text-secondary-900;
+  }
+  
+  /* Links globais */
+  a {
+    @apply transition-colors;
+  }
+  
+  /* Scrollbar customizada */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-500 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-600;
+  }
+}
+
+@layer components {
+  /* Botão primário padrão */
+  .btn-primary {
+    @apply bg-primary-500 text-white px-4 py-2 rounded-md hover:bg-primary-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Botão secundário */
+  .btn-secondary {
+    @apply bg-secondary-900 text-white px-4 py-2 rounded-md hover:bg-secondary-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Botão outline */
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-500 px-4 py-2 rounded-md hover:bg-primary-500 hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Input padrão */
+  .input-primary {
+    @apply px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  }
+  
+  /* Card padrão */
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow;
+  }
+}
+
+/* Animações personalizadas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
